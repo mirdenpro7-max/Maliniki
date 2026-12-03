@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Малинники</title>
+</head>
+<body>
+<script>
+(() => {
+  const ua = navigator.userAgent || "";
+
+  const IOS_STORE =
+    "https://apps.apple.com/de/app/%D0%BC%D0%B0%D0%BB%D0%B8%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8-%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0-%D0%B5%D0%B4%D1%8B/id6761769452";
+
+  const ANDROID_STORE =
+    "https://play.google.com/store/apps/details?id=com.actonica.malinniki";
+
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+
+  if (isIOS) {
+    window.location.replace(IOS_STORE);
+  } 
+  else if (isAndroid) {
+    window.location.replace(ANDROID_STORE);
+  } 
+  else {
+    document.body.innerHTML =
+      '<p>Откройте эту ссылку на телефоне.</p>';
+  }
+})();
+</script>
+</body>
+</html>
